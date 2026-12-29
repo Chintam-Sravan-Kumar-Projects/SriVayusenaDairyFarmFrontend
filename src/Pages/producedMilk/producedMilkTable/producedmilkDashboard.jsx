@@ -39,6 +39,7 @@ import { toast } from "react-toastify";
 import MoreInfoModal from "../../../Components/models/MoreInfoModel2";
 import { DeleteConfirmationModal } from "../../../Components/models/DeleteModel";
 import ProducedmilkReportModal from "./ReportGenerator";
+import DateShiftMilkStats from "./DateShiftMilkStats";
 import { getcowsDetails } from "../../../Redux/Slices/cowSlice";
 
 const statusColorMap = {
@@ -636,6 +637,9 @@ function ProducedmilkDashboard() {
 					""
 				)}
 			</div>
+
+			<DateShiftMilkStats token={token} cowData={cowData} />
+			
 		</>
 	);
 }

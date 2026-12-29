@@ -82,7 +82,13 @@ export const deleteproducedmilkEntry = async (id, token) =>{
 
 }
 
-
-
-
-
+// Fetch every milk entry belonging to the authenticated farm admin.
+// The backend route GET /producedmilk is already protected by authMiddleware.
+export const getAllProducedMilkData = async (token) => {
+    const response = await axios.get(API_URL, {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+    return response.data?.milkcollections || [];
+};
